@@ -2,11 +2,15 @@ name: Update Hack Pulse Feed
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 2,10,18 * * *" # 3x/day UTC (7 PM, 3 AM, 11 AM MST)
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
 
 jobs:
   update-feed:
@@ -25,6 +29,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY is missing or empty. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Ingest latest RSS incidents
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -38,6 +51,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No new incidents to commit."
           else
-            git commit -m "chore: update incidents feed [skip ci]"
+            git commit -m "chore: update incidents feed"
             git push
           fi

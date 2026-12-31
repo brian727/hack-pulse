@@ -206,7 +206,9 @@ async function run() {
     }
   }
 
-  incidents.sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated));
+  incidents.sort(
+    (a, b) => new Date(b.firstSeen).getTime() - new Date(a.firstSeen).getTime()
+  );
   await fs.writeFile(DATA_PATH, JSON.stringify(incidents, null, 2) + "\n", "utf8");
   console.log(`Saved ${incidents.length} total incidents to ${DATA_PATH}.`);
 }

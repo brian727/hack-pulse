@@ -5,9 +5,12 @@ import type { Incident } from "../types.js";
 import "../styles/global.css";
 
 const dataPath = path.resolve("data/incidents.json");
-const incidents: Incident[] = fs.existsSync(dataPath)
-  ? JSON.parse(fs.readFileSync(dataPath, "utf8"))
-  : [];
+const incidents: Incident[] = (
+  fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, "utf8")) : []
+).sort(
+  (a: Incident, b: Incident) =>
+    new Date(b.firstSeen).getTime() - new Date(a.firstSeen).getTime()
+);
 
 const industryCounts: Record<string, number> = {};
 const attackCounts: Record<string, number> = {};
@@ -33,15 +36,15 @@ const lastUpdated = incidents[0]?.lastUpdated
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hack Pulse — Cybersecurity Incident Dashboard</title>
+    <title>Who's been hacked today?</title>
   </head>
   <body class="min-h-screen antialiased">
     <main class="mx-auto max-w-6xl px-4 py-10">
       <header class="mb-8 flex flex-col gap-2 border-b border-slate-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 class="text-3xl font-bold tracking-tight text-white">Hack Pulse</h1>
+          <h1 class="text-3xl font-bold tracking-tight text-white">Who's been hacked Today?</h1>
           <p class="mt-1 text-sm text-slate-400">
-            Structured cybersecurity incident feed & industry breakdown
+            RSS feed on the latest data hacks. 
           </p>
         </div>
         <div class="flex gap-6 text-sm">

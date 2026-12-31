@@ -178,7 +178,7 @@ const getAttackExplainer = (type: string) =>
                 <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300 border border-sky-500/30">
                   {inc.industry}
                 </span>
-                <span class="rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30">
+                <span title={getAttackExplainer(inc.attackType)}class="cursor-help rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30">
                   {inc.attackType}
                 </span>
               </div>

@@ -35,6 +35,34 @@ const lastUpdated = incidents[0]?.lastUpdated
       year: "numeric",
     })
   : "N/A";
+
+const attackExplainers: Record<string, string> = {
+  "Ransomware":
+    "Attackers lock up files or systems and demand payment to hand back the keys.",
+  "Data Breach":
+    "Sensitive records (emails, passwords, SSNs, or internal files) were exposed or stolen.",
+  "Phishing":
+    "Deceptive emails, texts, or fake logins meant to trick someone into handing over credentials.",
+  "Supply Chain":
+    "A compromise through a trusted third-party vendor, software library, or update pipeline.",
+  "DDoS":
+    "Flooding a site or server with junk traffic until it slows to a crawl or falls over.",
+  "Vulnerability":
+    "A known software flaw exploited before a patch was applied (or before one existed).",
+  "Malware":
+    "Malicious software planted to spy, steal data, or take control of a machine.",
+  "Credential Stuffing":
+    "Replaying leaked username/password pairs from old breaches across other sites.",
+  "Zero-Day":
+    "An exploit targeting a brand-new flaw before the vendor has released a fix.",
+  "Insider Threat":
+    "Access abused from inside the building—either maliciously or by accident.",
+  "Other":
+    "A security incident that doesn't fit neatly into the usual buckets.",
+};
+
+const getAttackExplainer = (type: string) =>
+  attackExplainers[type] ?? "A reported cybersecurity incident classified from the source feed.";
 ---
 
 <!doctype html>
@@ -109,6 +137,19 @@ const lastUpdated = incidents[0]?.lastUpdated
             <canvas id="attackChart"></canvas>
           </div>
         </div>
+        <details class="mt-4 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
+            <summary class="cursor-pointer font-medium text-slate-300 transition hover:text-white">
+              What do these mean?
+            </summary>
+            <dl class="mt-2.5 space-y-2">
+              {sortedAttacks.map(([type]) => (
+                <div>
+                  <dt class="font-semibold text-slate-200">{type}</dt>
+                  <dd class="text-slate-400">{getAttackExplainer(type)}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
       </section>
 
       <!-- Filter Bar -->

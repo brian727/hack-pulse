@@ -1,5 +1,41 @@
 [
   {
+    "id": "b6cf4af5",
+    "victim": "Carnegie Mellon University and Duke University",
+    "summary": "Carnegie Mellon and Duke University experienced AI-assisted cyberattacks that prompted major cybersecurity overhauls.",
+    "industry": "Education",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-23T20:00:16.000Z",
+    "lastUpdated": "2026-12-31T15:53:48.051Z",
+    "sources": [
+      {
+        "outlet": "Dark Reading",
+        "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+        "publishedAt": "2026-12-23T20:00:16.000Z"
+      }
+    ]
+  },
+  {
+    "id": "fc82316a",
+    "victim": "Vail Resorts",
+    "summary": "Vail Resorts suffered a data breach where the Inception extortion gang published stolen personal information and email addresses belonging to 8.9 million guests.",
+    "industry": "Other",
+    "attackType": "Data Breach",
+    "recordsAffected": 8900000,
+    "firstSeen": "2026-12-31T15:49:47.000Z",
+    "lastUpdated": "2026-12-31T15:52:44.391Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+        "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+        "publishedAt": "2026-12-31T15:49:47.000Z"
+      }
+    ]
+  },
+  {
     "id": "78f622ae",
     "victim": "Spanish Royal Football Federation",
     "summary": "Spain's national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses ahead of the winter transfer window.",

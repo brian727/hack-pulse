@@ -1,0 +1,255 @@
+---
+import * as fs from "node:fs";
+import * as path from "node:path";
+import type { Incident } from "../types.js";
+import "../styles/global.css";
+
+const dataPath = path.resolve("data/incidents.json");
+const incidents: Incident[] = fs.existsSync(dataPath)
+  ? JSON.parse(fs.readFileSync(dataPath, "utf8"))
+  : [];
+
+const industryCounts: Record<string, number> = {};
+const attackCounts: Record<string, number> = {};
+
+for (const inc of incidents) {
+  industryCounts[inc.industry] = (industryCounts[inc.industry] ?? 0) + 1;
+  attackCounts[inc.attackType] = (attackCounts[inc.attackType] ?? 0) + 1;
+}
+
+const sortedIndustries = Object.entries(industryCounts).sort((a, b) => b[1] - a[1]);
+const sortedAttacks = Object.entries(attackCounts).sort((a, b) => b[1] - a[1]);
+const lastUpdated = incidents[0]?.lastUpdated
+  ? new Date(incidents[0].lastUpdated).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    })
+  : "N/A";
+---
+
+<!doctype html>
+<html lang="en" class="bg-slate-950 text-slate-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hack Pulse — Cybersecurity Incident Dashboard</title>
+  </head>
+  <body class="min-h-screen antialiased">
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <header class="mb-8 flex flex-col gap-2 border-b border-slate-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-white">Hack Pulse</h1>
+          <p class="mt-1 text-sm text-slate-400">
+            Structured cybersecurity incident feed & industry breakdown
+          </p>
+        </div>
+        <div class="flex gap-6 text-sm">
+          <div>
+            <span class="block text-slate-400">Incidents</span>
+            <span class="text-xl font-semibold text-emerald-400">{incidents.length}</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Industries</span>
+            <span class="text-xl font-semibold text-sky-400">{sortedIndustries.length}</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Last Updated</span>
+            <span class="text-xl font-semibold text-slate-200">{lastUpdated}</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Charts -->
+      <section class="mb-10 grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:col-span-2">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
+              Hacks by Industry
+            </h2>
+            <span class="text-xs text-slate-500">Click a bar to filter</span>
+          </div>
+          <div class="h-64">
+            <canvas id="industryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">
+            Attack Type
+          </h2>
+          <div class="h-64">
+            <canvas id="attackChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-white">
+          Incidents <span id="activeFilterLabel" class="ml-2 text-sm font-normal text-sky-400"></span>
+        </h2>
+        <button
+          id="clearFilterBtn"
+          class="hidden rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+        >
+          Clear Filter
+        </button>
+      </div>
+
+      <!-- Feed -->
+      <section id="incidentFeed" class="grid gap-4">
+        {incidents.map((inc) => (
+          <article
+            data-industry={inc.industry}
+            class="incident-card rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-slate-700"
+          >
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-white">{inc.victim}</h3>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300 border border-sky-500/30">
+                  {inc.industry}
+                </span>
+                <span class="rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30">
+                  {inc.attackType}
+                </span>
+              </div>
+            </div>
+
+            <p class="mb-4 text-sm leading-relaxed text-slate-300">{inc.summary}</p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-slate-500">Sources:</span>
+                {inc.sources.map((src) => (
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded bg-slate-800 px-2 py-1 text-slate-200 hover:bg-slate-700 hover:text-white"
+                  >
+                    {src.outlet} ↗
+                  </a>
+                ))}
+              </div>
+              <time datetime={inc.firstSeen}>
+                {new Date(inc.firstSeen).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                })}
+              </time>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+
+    <script is:inline define:vars={{ sortedIndustries, sortedAttacks }}>
+      window.__HACK_PULSE__ = { sortedIndustries, sortedAttacks };
+    </script>
+
+    <script>
+      import Chart from "chart.js/auto";
+
+      const { sortedIndustries, sortedAttacks } = (window as any).__HACK_PULSE__;
+      const cards = Array.from(document.querySelectorAll<HTMLElement>(".incident-card"));
+      const clearBtn = document.getElementById("clearFilterBtn")!;
+      const filterLabel = document.getElementById("activeFilterLabel")!;
+
+      function applyFilter(industry: string | null) {
+        let shown = 0;
+        for (const card of cards) {
+          const match = !industry || card.dataset.industry === industry;
+          card.style.display = match ? "" : "none";
+          if (match) shown++;
+        }
+        if (industry) {
+          filterLabel.textContent = `— ${industry} (${shown})`;
+          clearBtn.classList.remove("hidden");
+        } else {
+          filterLabel.textContent = "";
+          clearBtn.classList.add("hidden");
+        }
+      }
+
+      clearBtn.addEventListener("click", () => applyFilter(null));
+
+      const industryCtx = document.getElementById("industryChart") as HTMLCanvasElement;
+      new Chart(industryCtx, {
+        type: "bar",
+        data: {
+          labels: sortedIndustries.map(([label]: [string, number]) => label),
+          datasets: [
+            {
+              label: "Incidents",
+              data: sortedIndustries.map(([, count]: [string, number]) => count),
+              backgroundColor: "rgba(56, 189, 248, 0.7)",
+              borderColor: "rgb(56, 189, 248)",
+              borderWidth: 1,
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_evt: unknown, elements: { index: number }[]) => {
+            const first = elements[0];
+            if (first) {
+              const clickedIndustry = sortedIndustries[first.index][0];
+              applyFilter(clickedIndustry);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: { color: "#94a3b8", stepSize: 1 },
+              grid: { color: "rgba(148, 163, 184, 0.1)" },
+            },
+            y: {
+              ticks: { color: "#e2e8f0" },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+
+      const attackCtx = document.getElementById("attackChart") as HTMLCanvasElement;
+      new Chart(attackCtx, {
+        type: "doughnut",
+        data: {
+          labels: sortedAttacks.map(([label]: [string, number]) => label),
+          datasets: [
+            {
+              data: sortedAttacks.map(([, count]: [string, number]) => count),
+              backgroundColor: [
+                "#f43f5e",
+                "#38bdf8",
+                "#f59e0b",
+                "#10b981",
+                "#a78bfa",
+                "#64748b",
+              ],
+              borderColor: "#0f172a",
+              borderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

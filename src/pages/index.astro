@@ -62,7 +62,24 @@ const lastUpdated = incidents[0]?.lastUpdated
           </div>
         </div>
       </header>
-
+<!-- Sources Strip -->
+      <section class="mb-8 flex flex-wrap items-center gap-2 text-xs">
+        <span class="mr-1 font-medium uppercase tracking-wider text-slate-500">
+          Monitored Sources
+        </span>
+        {feedSources.map((source) => (
+          <a
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 font-medium text-slate-300 transition hover:border-sky-500/40 hover:bg-slate-800 hover:text-white"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            {source.name}
+            <span class="text-slate-500" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </section>
       <!-- Charts -->
       <section class="mb-10 grid gap-6 md:grid-cols-3">
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:col-span-2">

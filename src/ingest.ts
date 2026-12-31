@@ -1,0 +1,217 @@
+import "dotenv/config";
+import fs from "node:fs/promises";
+import path from "node:path";
+import crypto from "node:crypto";
+import Parser from "rss-parser";
+import { GoogleGenAI, Type } from "@google/genai";
+import type { ClassificationResult, Incident, SourceLink } from "./types.js";
+
+const DATA_PATH = path.resolve("data/incidents.json");
+
+const FEEDS = [
+  { outlet: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
+  { outlet: "The Record", url: "https://therecord.media/feed" },
+  { outlet: "Dark Reading", url: "https://www.darkreading.com/rss.xml" },
+  { outlet: "SecurityWeek", url: "https://feeds.feedburner.com/Securityweek" },
+];
+
+const ai = new GoogleGenAI({});
+const parser = new Parser({ timeout: 15_000 });
+
+async function loadIncidents(): Promise<Incident[]> {
+  try {
+    const raw = await fs.readFile(DATA_PATH, "utf8");
+    return JSON.parse(raw) as Incident[];
+  } catch {
+    return [];
+  }
+}
+
+function collectKnownUrls(incidents: Incident[]): Set<string> {
+  const urls = new Set<string>();
+  for (const inc of incidents) {
+    for (const src of inc.sources) urls.add(src.url);
+  }
+  return urls;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 4): Promise<T> {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const status = (err as { status?: number }).status;
+      const isRetryable = status === 503 || status === 429 || status === 500;
+
+      if (!isRetryable || attempt === maxAttempts) {
+        throw err;
+      }
+
+      const delayMs = 2_000 * 2 ** (attempt - 1); // 2s, 4s, 8s
+      console.warn(
+        `API ${status} (attempt ${attempt}/${maxAttempts}). Retrying in ${delayMs / 1000}s...`
+      );
+      await sleep(delayMs);
+    }
+  }
+  throw new Error("Retry loop exited unexpectedly");
+}
+
+async function classifyItem(
+  item: SourceLink & { snippet: string },
+  recentIncidents: Pick<Incident, "id" | "victim" | "attackType" | "firstSeen">[]
+): Promise<ClassificationResult> {
+  const response = await ai.models.generateContent({
+    model: "gemini-3.5-flash-lite",
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: [
+              "Classify this cybersecurity news item.",
+              "Set isIncident=false for opinion pieces, buying guides, generic tips, earnings reports, or unexploited advisory roundups.",
+              "If it describes the same breach/attack as an entry in RECENT_INCIDENTS, return its id in duplicateOfId.",
+              `RECENT_INCIDENTS: ${JSON.stringify(recentIncidents)}`,
+              `ARTICLE: ${JSON.stringify(item)}`,
+            ].join("\n\n"),
+          },
+        ],
+      },
+    ],
+    config: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        required: [
+          "isIncident",
+          "victim",
+          "summary",
+          "industry",
+          "attackType",
+          "recordsAffected",
+          "duplicateOfId",
+        ],
+        properties: {
+          isIncident: { type: Type.BOOLEAN },
+          victim: { type: Type.STRING },
+          summary: { type: Type.STRING },
+          industry: {
+            type: Type.STRING,
+            enum: [
+              "Healthcare",
+              "Finance",
+              "Government",
+              "Retail",
+              "Technology",
+              "Infrastructure",
+              "Education",
+              "Manufacturing",
+              "Other",
+            ],
+          },
+          attackType: {
+            type: Type.STRING,
+            enum: [
+              "Ransomware",
+              "Data Breach",
+              "Zero-Day",
+              "Supply Chain",
+              "Intrusion",
+              "Unknown",
+            ],
+          },
+          recordsAffected: { type: Type.INTEGER, nullable: true },
+          duplicateOfId: { type: Type.STRING, nullable: true },
+        },
+      },
+    },
+  });
+
+  if (!response.text) {
+    throw new Error(`Empty Gemini response for ${item.url}`);
+  }
+  return JSON.parse(response.text) as ClassificationResult;
+}
+
+async function run() {
+  const incidents = await loadIncidents();
+  const knownUrls = collectKnownUrls(incidents);
+  const candidates: (SourceLink & { snippet: string })[] = [];
+
+  for (const feed of FEEDS) {
+    try {
+      const parsed = await parser.parseURL(feed.url);
+      for (const entry of (parsed.items ?? []).slice(0, 15)) {
+        const url = entry.link?.trim();
+        if (!url || knownUrls.has(url)) continue;
+        candidates.push({
+          outlet: feed.outlet,
+          title: (entry.title ?? "").trim(),
+          url,
+          publishedAt: entry.isoDate ?? entry.pubDate ?? new Date().toISOString(),
+          snippet: (entry.contentSnippet ?? entry.summary ?? "").slice(0, 500),
+        });
+      }
+    } catch (err) {
+      console.warn(`Feed failed (${feed.outlet}):`, (err as Error).message);
+    }
+  }
+
+  console.log(`Found ${candidates.length} new RSS items.`);
+
+  for (const item of candidates.slice(0, 20)) {
+    const recentCompact = incidents.slice(0, 60).map((i) => ({
+      id: i.id,
+      victim: i.victim,
+      attackType: i.attackType,
+      firstSeen: i.firstSeen,
+    }));
+
+    const result = await withRetry(() => classifyItem(item, recentCompact));
+    await sleep(1_000);
+    if (!result.isIncident) continue;
+
+    const sourceLink: SourceLink = {
+      outlet: item.outlet,
+      title: item.title,
+      url: item.url,
+      publishedAt: item.publishedAt,
+    };
+
+    const existing = result.duplicateOfId
+      ? incidents.find((i) => i.id === result.duplicateOfId)
+      : undefined;
+
+    if (existing) {
+      existing.sources.push(sourceLink);
+      existing.lastUpdated = new Date().toISOString();
+      if (existing.recordsAffected == null && result.recordsAffected != null) {
+        existing.recordsAffected = result.recordsAffected;
+      }
+    } else {
+      incidents.unshift({
+        id: crypto.randomUUID().slice(0, 8),
+        victim: result.victim || "Unknown Organization",
+        summary: result.summary,
+        industry: result.industry,
+        attackType: result.attackType,
+        recordsAffected: result.recordsAffected,
+        firstSeen: item.publishedAt,
+        lastUpdated: new Date().toISOString(),
+        sources: [sourceLink],
+      });
+    }
+  }
+
+  incidents.sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated));
+  await fs.writeFile(DATA_PATH, JSON.stringify(incidents, null, 2) + "\n", "utf8");
+  console.log(`Saved ${incidents.length} total incidents to ${DATA_PATH}.`);
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

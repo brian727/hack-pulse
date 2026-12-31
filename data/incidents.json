@@ -1,0 +1,218 @@
+[
+  {
+    "id": "78f622ae",
+    "victim": "Spanish Royal Football Federation",
+    "summary": "Spain's national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses ahead of the winter transfer window.",
+    "industry": "Other",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T13:15:00.000Z",
+    "lastUpdated": "2026-12-31T15:42:39.599Z",
+    "sources": [
+      {
+        "outlet": "The Record",
+        "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+        "url": "https://therecord.media/spain-football-rfef-cyberattack",
+        "publishedAt": "2026-12-31T13:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "fbddf109",
+    "victim": "French Government",
+    "summary": "The French government took critical state websites offline, including the tax website and driver's license applications, following an unprecedented wave of cyberattacks disrupting public services.",
+    "industry": "Government",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T14:15:00.000Z",
+    "lastUpdated": "2026-12-31T15:42:35.679Z",
+    "sources": [
+      {
+        "outlet": "The Record",
+        "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+        "url": "https://therecord.media/france-cyberattacks-website-offline",
+        "publishedAt": "2026-12-31T14:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "72133d5a",
+    "victim": "Brunello Cucinelli",
+    "summary": "Italian luxury brand Brunello Cucinelli confirmed a data theft and a ransom demand received on December 30, while investigating a possible link to a prior ransomware claim affecting Italian luxury brands.",
+    "industry": "Retail",
+    "attackType": "Ransomware",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T14:37:00.000Z",
+    "lastUpdated": "2026-12-31T15:42:33.849Z",
+    "sources": [
+      {
+        "outlet": "The Record",
+        "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+        "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+        "publishedAt": "2026-12-31T14:37:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "030ea7aa",
+    "victim": "Google",
+    "summary": "Google disclosed a cybersecurity breach where threat actors accessed a cloud testing environment and stole source code for Gemini artificial intelligence models.",
+    "industry": "Technology",
+    "attackType": "Data Breach",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-29T15:00:16.000Z",
+    "lastUpdated": "2026-12-31T15:42:27.963Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+        "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+        "publishedAt": "2026-12-29T15:00:16.000Z"
+      }
+    ]
+  },
+  {
+    "id": "13b32e7c",
+    "victim": "Wyoming State Government",
+    "summary": "The State of Wyoming declared a state of emergency following a series of cyberattacks that impacted government systems.",
+    "industry": "Government",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-29T16:32:43.000Z",
+    "lastUpdated": "2026-12-31T15:42:22.900Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Wyoming declares state of emergency after flood of cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+        "publishedAt": "2026-12-29T16:32:43.000Z"
+      }
+    ]
+  },
+  {
+    "id": "9d42369b",
+    "victim": "ByteDance",
+    "summary": "Hackers are actively exploiting a critical RCE vulnerability in ByteDance's UI-TARS AI agent project.",
+    "industry": "Technology",
+    "attackType": "Zero-Day",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-29T19:17:32.000Z",
+    "lastUpdated": "2026-12-31T15:42:21.164Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+        "publishedAt": "2026-12-29T19:17:32.000Z"
+      }
+    ]
+  },
+  {
+    "id": "807401a5",
+    "victim": "PaperCut",
+    "summary": "PaperCut has released emergency security updates for its NG and MF print management software to address seven vulnerabilities, some of which were actively exploited in zero-day attacks against internet-exposed servers.",
+    "industry": "Technology",
+    "attackType": "Zero-Day",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-29T20:36:45.000Z",
+    "lastUpdated": "2026-12-31T15:42:19.456Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "publishedAt": "2026-12-29T20:36:45.000Z"
+      }
+    ]
+  },
+  {
+    "id": "05122614",
+    "victim": "Coinbase",
+    "summary": "Coinbase experienced a cyberattack on Christmas Day involving crypto theft, though the company stated that customer funds were not affected.",
+    "industry": "Finance",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-30T09:16:32.000Z",
+    "lastUpdated": "2026-12-31T15:42:15.934Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+        "publishedAt": "2026-12-30T09:16:32.000Z"
+      }
+    ]
+  },
+  {
+    "id": "689a7c6e",
+    "victim": "Apache Software Foundation",
+    "summary": "The Apache Software Foundation disclosed a security breach where attackers gained access to internal systems and backups, prompting credential resets.",
+    "industry": "Technology",
+    "attackType": "Data Breach",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-30T13:58:29.000Z",
+    "lastUpdated": "2026-12-31T15:42:01.556Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Apache Software Foundation discloses breach, resets credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+        "publishedAt": "2026-12-30T13:58:29.000Z"
+      }
+    ]
+  },
+  {
+    "id": "d0e9fee3",
+    "victim": "Unknown",
+    "summary": "Attackers using SynkLoader malware in fake IT support campaigns exfiltrated over 43GB of data from an organization in approximately 80 minutes.",
+    "industry": "Technology",
+    "attackType": "Data Breach",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-30T15:26:18.000Z",
+    "lastUpdated": "2026-12-31T15:41:57.447Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+        "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+        "publishedAt": "2026-12-30T15:26:18.000Z"
+      }
+    ]
+  },
+  {
+    "id": "3ca3f03d",
+    "victim": "Princess Cruises",
+    "summary": "Princess Cruises customers are targeted in a phishing campaign utilizing real reservation and booking data to trick them into revealing credit card information.",
+    "industry": "Other",
+    "attackType": "Data Breach",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-30T16:31:42.000Z",
+    "lastUpdated": "2026-12-31T15:41:55.667Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Princess Cruises phishing emails use real customer booking data",
+        "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+        "publishedAt": "2026-12-30T16:31:42.000Z"
+      }
+    ]
+  },
+  {
+    "id": "1e5c2897",
+    "victim": "Zoho",
+    "summary": "Zoho disclosed a data breach after hackers compromised the work accounts of two employees using a social engineering attack.",
+    "industry": "Technology",
+    "attackType": "Data Breach",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T14:45:30.000Z",
+    "lastUpdated": "2026-12-31T15:41:49.741Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Zoho confirms data breach after hackers compromise employee accounts",
+        "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+        "publishedAt": "2026-12-31T14:45:30.000Z"
+      }
+    ]
+  }
+]

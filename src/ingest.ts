@@ -4,12 +4,25 @@ import path from "node:path";
 import crypto from "node:crypto";
 import Parser from "rss-parser";
 import { GoogleGenAI, Type } from "@google/genai";
-import type { ClassificationResult, Incident, SourceLink } from "./types.js";
+import type {
+  ClassificationResult,
+  Incident,
+  IncidentStatus,
+  SourceLink,
+} from "./types.js";
 
 const DATA_PATH = path.resolve("data/incidents.json");
-const status: IncidentStatus = isIncidentStatus(classified.status)
-  ? classified.status
-  : "confirmed-breach";
+
+const VALID_STATUSES: ReadonlySet<IncidentStatus> = new Set([
+  "confirmed-breach",
+  "suspected-compromise",
+  "attempted-attack",
+  "vuln-in-the-wild",
+]);
+
+function isIncidentStatus(value: unknown): value is IncidentStatus {
+  return typeof value === "string" && VALID_STATUSES.has(value as IncidentStatus);
+}
   
 const FEEDS = [
   { outlet: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
@@ -52,7 +65,14 @@ async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 4): Promise<T> {
         throw err;
       }
 
-      const delayMs = 2_000 * 2 ** (attempt - 1); // 2s, 4s, 8s
+      const message = (err as { message?: string }).message ?? "";
+      const retryMatch = message.match(/retry in (\d+(?:\.\d+)?)s/i);
+      const delayMs =
+        status === 429
+          ? retryMatch
+            ? Math.ceil(Number(retryMatch[1]) * 1_000) + 1_000
+            : 60_000
+          : 2_000 * 2 ** (attempt - 1); // 2s, 4s, 8s
       console.warn(
         `API ${status} (attempt ${attempt}/${maxAttempts}). Retrying in ${delayMs / 1000}s...`
       );
@@ -100,6 +120,7 @@ async function classifyItem(
           "summary",
           "industry",
           "attackType",
+          "status",
           "recordsAffected",
           "duplicateOfId",
         ],
@@ -130,6 +151,15 @@ async function classifyItem(
               "Supply Chain",
               "Intrusion",
               "Unknown",
+            ],
+          },
+          status: {
+            type: Type.STRING,
+            enum: [
+              "confirmed-breach",
+              "suspected-compromise",
+              "attempted-attack",
+              "vuln-in-the-wild",
             ],
           },
           recordsAffected: { type: Type.INTEGER, nullable: true },
@@ -180,8 +210,12 @@ async function run() {
     }));
 
     const result = await withRetry(() => classifyItem(item, recentCompact));
-    await sleep(1_000);
+    await sleep(4_500); // Stay under the 15 RPM free-tier limit
     if (!result.isIncident) continue;
+
+    const status: IncidentStatus = isIncidentStatus(result.status)
+      ? result.status
+      : "confirmed-breach";
 
     const sourceLink: SourceLink = {
       outlet: item.outlet,
@@ -207,6 +241,7 @@ async function run() {
         summary: result.summary,
         industry: result.industry,
         attackType: result.attackType,
+        status,
         recordsAffected: result.recordsAffected,
         firstSeen: item.publishedAt,
         lastUpdated: new Date().toISOString(),

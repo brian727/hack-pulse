@@ -49,6 +49,7 @@ export interface ClassificationResult {
   summary: string;
   industry: Industry;
   attackType: AttackType;
+  status: IncidentStatus;
   recordsAffected: number | null;
   duplicateOfId: string | null;
 }

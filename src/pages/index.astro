@@ -1,94 +1,12 @@
 ---
-import * as fs from "node:fs";
-import * as path from "node:path";
-import type { Incident } from "../types.js";
 import "../styles/global.css";
+import { getDashboardData } from "../lib/incidents.js";
+import HeaderStats from "../components/HeaderStats.astro";
+import ChartsSection from "../components/ChartsSection.astro";
+import FilterBar from "../components/FilterBar.astro";
+import IncidentCard from "../components/IncidentCard.astro";
 
-const feedSources = [
-  { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/" },
-  { name: "The Hacker News", url: "https://thehackernews.com/" },
-  { name: "Krebs on Security", url: "https://krebsonsecurity.com/" },
-];
-
-const dataPath = path.resolve("data/incidents.json");
-const incidents: Incident[] = (
-  fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, "utf8")) : []
-).sort(
-  (a: Incident, b: Incident) =>
-    new Date(b.firstSeen).getTime() - new Date(a.firstSeen).getTime()
-);
-
-const industryCounts: Record<string, number> = {};
-const attackCounts: Record<string, number> = {};
-
-for (const inc of incidents) {
-  industryCounts[inc.industry] = (industryCounts[inc.industry] ?? 0) + 1;
-  attackCounts[inc.attackType] = (attackCounts[inc.attackType] ?? 0) + 1;
-}
-
-const sortedIndustries = Object.entries(industryCounts).sort((a, b) => b[1] - a[1]);
-const sortedAttacks = Object.entries(attackCounts).sort((a, b) => b[1] - a[1]);
-const lastUpdated = incidents[0]?.lastUpdated
-  ? new Date(incidents[0].lastUpdated).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })
-  : "N/A";
-
-const attackExplainers: Record<string, string> = {
-  "Ransomware":
-    "Attackers lock up files or systems and demand payment to hand back the keys.",
-  "Data Breach":
-    "Sensitive records (emails, passwords, SSNs, or internal files) were exposed or stolen.",
-  "Phishing":
-    "Deceptive emails, texts, or fake logins meant to trick someone into handing over credentials.",
-  "Supply Chain":
-    "A compromise through a trusted third-party vendor, software library, or update pipeline.",
-  "DDoS":
-    "Flooding a site or server with junk traffic until it slows to a crawl or falls over.",
-  "Vulnerability":
-    "A known software flaw exploited before a patch was applied (or before one existed).",
-  "Malware":
-    "Malicious software planted to spy, steal data, or take control of a machine.",
-  "Credential Stuffing":
-    "Replaying leaked username/password pairs from old breaches across other sites.",
-  "Zero-Day":
-    "An exploit targeting a brand-new flaw before the vendor has released a fix.",
-  "Insider Threat":
-    "Access abused from inside the building—either maliciously or by accident.",
-  "Other":
-    "A security incident that doesn't fit neatly into the usual buckets.",
-};
-
-const getAttackExplainer = (type: string) =>
-  attackExplainers[type] ?? "A reported cybersecurity incident classified from the source feed.";
-
-const statusMeta: Record<string, { label: string; badgeClass: string; explainer: string }> = {
-  "confirmed-breach": {
-    label: "Confirmed",
-    badgeClass: "border-rose-500/30 bg-rose-500/15 text-rose-300",
-    explainer: "Verified intrusion, data exposure, or confirmed compromise.",
-  },
-  "suspected-compromise": {
-    label: "Unconfirmed",
-    badgeClass: "border-amber-500/30 bg-amber-500/15 text-amber-300",
-    explainer: "Unauthorized access reported, but impact or data access is still unconfirmed.",
-  },
-  "attempted-attack": {
-    label: "Attempted",
-    badgeClass: "border-sky-500/30 bg-sky-500/15 text-sky-300",
-    explainer: "Blocked intrusion, failed campaign, or disclosed probe with no confirmed foothold.",
-  },
-  "vuln-in-the-wild": {
-    label: "Active Vuln",
-    badgeClass: "border-violet-500/30 bg-violet-500/15 text-violet-300",
-    explainer: "Active exploitation or zero-day advisory without a confirmed victim breach.",
-  },
-};
-
-const getStatusInfo = (status?: string) =>
-  statusMeta[status ?? "confirmed-breach"] ?? statusMeta["confirmed-breach"];
+const { incidents, sortedIndustries, sortedAttacks, lastUpdated } = getDashboardData();
 ---
 
 <!doctype html>
@@ -96,321 +14,37 @@ const getStatusInfo = (status?: string) =>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Who's been hacked today?</title>
     <link rel="icon" type="image/svg+xml" href="/hack-pulse/favicon.svg" />
     <meta property="og:title" content="Who's been hacked today? — Hack Pulse" />
-    <meta property="og:description" content="Automated cybersecurity incident feed. " />
+    <meta property="og:description" content="Automated cybersecurity incident feed." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://brian727.github.io/hack-pulse/og-chaos.png" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="min-h-screen antialiased">
     <main class="mx-auto max-w-6xl px-4 py-10">
-      <header class="mb-8 flex flex-col gap-2 border-b border-slate-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 class="text-3xl font-bold tracking-tight text-white">Who's been hacked Today?</h1>
-          <p class="mt-1 text-sm text-slate-400">
-            RSS feed on the latest data hacks. 
-          </p>
-        </div>
-        <div class="flex gap-6 text-sm">
-          <div>
-            <span class="block text-slate-400">Incidents</span>
-            <span class="text-xl font-semibold text-emerald-400">{incidents.length}</span>
-          </div>
-          <div>
-            <span class="block text-slate-400">Industries</span>
-            <span class="text-xl font-semibold text-sky-400">{sortedIndustries.length}</span>
-          </div>
-          <div>
-            <span class="block text-slate-400">Last Updated</span>
-            <span class="text-xl font-semibold text-slate-200">{lastUpdated}</span>
-          </div>
-        </div>
-      </header>
-<!-- Sources Strip -->
-      <section class="mb-8 flex flex-wrap items-center gap-2 text-xs">
-        <span class="mr-1 font-medium uppercase tracking-wider text-slate-500">
-          Monitored Sources
-        </span>
-        {feedSources.map((source) => (
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 font-medium text-slate-300 transition hover:border-sky-500/40 hover:bg-slate-800 hover:text-white"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            {source.name}
-            <span class="text-slate-500" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </section>
-      
-      <!-- Charts -->
-      <section class="mb-10 grid gap-6 md:grid-cols-3">
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:col-span-2">
-          <div class="mb-3 flex items-center justify-between">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">
-              Hacks by Industry
-            </h2>
-            <span class="text-xs text-slate-500">Click a bar to filter</span>
-          </div>
-          <div class="h-64">
-            <canvas id="industryChart"></canvas>
-          </div>
-        </div>
+      <HeaderStats
+        incidentCount={incidents.length}
+        industryCount={sortedIndustries.length}
+        lastUpdated={lastUpdated}
+      />
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">
-            Attack Type
-          </h2>
-          <div class="h-64">
-            <canvas id="attackChart"></canvas>
-          </div>
-           <details class="mt-4 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-            <summary class="cursor-pointer font-medium text-slate-300 transition hover:text-white">
-              What do these mean?
-            </summary>
-            <dl class="mt-2.5 space-y-2">
-              {sortedAttacks.map(([type]) => (
-                <div>
-                  <dt class="font-semibold text-slate-200">{type}</dt>
-                  <dd class="text-slate-400">{getAttackExplainer(type)}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        </div>
-       
-      </section>
+      <ChartsSection
+        sortedIndustries={sortedIndustries}
+        sortedAttacks={sortedAttacks}
+      />
 
-      <!-- Filter Bar -->
-      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 class="text-lg font-semibold text-white">
-          Incidents <span id="activeFilterLabel" class="ml-2 text-sm font-normal text-sky-400"></span>
-        </h2>
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            data-status-filter="all"
-            class="status-filter-btn rounded-full border border-sky-500/50 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-200 transition"
-          >
-            All
-          </button>
-          {Object.entries(statusMeta).map(([key, meta]) => (
-            <button
-              data-status-filter={key}
-              class="status-filter-btn rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
-            >
-              {meta.label}
-            </button>
-          ))}
-          <button
-            id="clearFilterBtn"
-            class="hidden rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
-          >
-            Clear Filter
-          </button>
-        </div>
-      </div>
+      <FilterBar />
 
-      <!-- Feed -->
       <section id="incidentFeed" class="grid gap-4">
-        {incidents.map((inc) => (
-          <article
-            data-industry={inc.industry}
-            data-status={inc.status ?? "confirmed-breach"}
-            class="incident-card rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-slate-700"
-          >
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-semibold text-white">{inc.victim}</h3>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <span
-                  title={getStatusInfo(inc.status).explainer}
-                  class={`cursor-help rounded-full border px-2.5 py-0.5 font-medium ${getStatusInfo(inc.status).badgeClass}`}
-                >
-                  {getStatusInfo(inc.status).label}
-                </span>
-                <span 
-                  class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300 border border-sky-500/30">
-                  {inc.industry}
-                </span>
-                <span 
-                  title={getAttackExplainer(inc.attackType)}
-                  class="cursor-help rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30"
-                >
-                  {inc.attackType}
-                </span>
-              </div>
-            </div>
-
-            <p class="mb-4 text-sm leading-relaxed text-slate-300">{inc.summary}</p>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-slate-500">Sources:</span>
-                {inc.sources.map((src) => (
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded bg-slate-800 px-2 py-1 text-slate-200 hover:bg-slate-700 hover:text-white"
-                  >
-                    {src.outlet} ↗
-                  </a>
-                ))}
-              </div>
-              <time datetime={inc.firstSeen}>
-                {new Date(inc.firstSeen).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })}
-              </time>
-            </div>
-          </article>
-        ))}
+        {incidents.map((inc) => <IncidentCard incident={inc} />)}
       </section>
     </main>
 
-    <script is:inline define:vars={{ sortedIndustries, sortedAttacks }}>
-      window.__HACK_PULSE__ = { sortedIndustries, sortedAttacks };
-    </script>
-
     <script>
-      import Chart from "chart.js/auto";
-
-      const { sortedIndustries, sortedAttacks } = (window as any).__HACK_PULSE__;
-      const cards = Array.from(document.querySelectorAll<HTMLElement>(".incident-card"));
-      const clearBtn = document.getElementById("clearFilterBtn")!;
-      const filterLabel = document.getElementById("activeFilterLabel")!;
-
-      let activeIndustry: string | null = null;
-      let activeStatus: string = "all";
-      const statusButtons = Array.from(
-        document.querySelectorAll<HTMLButtonElement>(".status-filter-btn")
-      );
-
-      function applyFilter() {
-        let shown = 0;
-        for (const card of cards) {
-          const matchIndustry = !activeIndustry || card.dataset.industry === activeIndustry;
-          const matchStatus = activeStatus === "all" || card.dataset.status === activeStatus;
-          const show = matchIndustry && matchStatus;
-          card.style.display = show ? "" : "none";
-          if (show) shown++;
-        }
-
-        const parts: string[] = [];
-        if (activeIndustry) parts.push(activeIndustry);
-        if (activeStatus !== "all") parts.push(activeStatus.replace(/-/g, " "));
-
-        if (parts.length > 0) {
-          filterLabel.textContent = `— ${parts.join(" · ")} (${shown})`;
-          clearBtn.classList.remove("hidden");
-        } else {
-          filterLabel.textContent = "";
-          clearBtn.classList.add("hidden");
-        }
-
-        for (const btn of statusButtons) {
-          const isActive = btn.dataset.statusFilter === activeStatus;
-          btn.classList.toggle("border-sky-500/50", isActive);
-          btn.classList.toggle("bg-sky-500/15", isActive);
-          btn.classList.toggle("text-sky-200", isActive);
-          btn.classList.toggle("border-slate-800", !isActive);
-          btn.classList.toggle("bg-slate-900/80", !isActive);
-          btn.classList.toggle("text-slate-300", !isActive);
-        }
-      }
-
-      for (const btn of statusButtons) {
-        btn.addEventListener("click", () => {
-          activeStatus = btn.dataset.statusFilter ?? "all";
-          applyFilter();
-        });
-      }
-
-      clearBtn.addEventListener("click", () => {
-        activeIndustry = null;
-        activeStatus = "all";
-        applyFilter();
-      });
-
-      const industryCtx = document.getElementById("industryChart") as HTMLCanvasElement;
-      new Chart(industryCtx, {
-        type: "bar",
-        data: {
-          labels: sortedIndustries.map(([label]: [string, number]) => label),
-          datasets: [
-            {
-              label: "Incidents",
-              data: sortedIndustries.map(([, count]: [string, number]) => count),
-              backgroundColor: "rgba(56, 189, 248, 0.7)",
-              borderColor: "rgb(56, 189, 248)",
-              borderWidth: 1,
-              borderRadius: 6,
-            },
-          ],
-        },
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_evt: unknown, elements: { index: number }[]) => {
-            const first = elements[0];
-            if (first) {
-              activeIndustry = sortedIndustries[first.index][0];
-              applyFilter();
-            }
-          },
-          plugins: {
-            legend: { display: false },
-          },
-          scales: {
-            x: {
-              beginAtZero: true,
-              ticks: { color: "#94a3b8", stepSize: 1 },
-              grid: { color: "rgba(148, 163, 184, 0.1)" },
-            },
-            y: {
-              ticks: { color: "#e2e8f0" },
-              grid: { display: false },
-            },
-          },
-        },
-      });
-
-      const attackCtx = document.getElementById("attackChart") as HTMLCanvasElement;
-      new Chart(attackCtx, {
-        type: "doughnut",
-        data: {
-          labels: sortedAttacks.map(([label]: [string, number]) => label),
-          datasets: [
-            {
-              data: sortedAttacks.map(([, count]: [string, number]) => count),
-              backgroundColor: [
-                "#f43f5e",
-                "#38bdf8",
-                "#f59e0b",
-                "#10b981",
-                "#a78bfa",
-                "#64748b",
-              ],
-              borderColor: "#0f172a",
-              borderWidth: 2,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: "bottom",
-              labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } },
-            },
-          },
-        },
-      });
+      import { initDashboard } from "../scripts/dashboard.js";
+      initDashboard();
     </script>
   </body>
 </html>

@@ -7,7 +7,10 @@ import { GoogleGenAI, Type } from "@google/genai";
 import type { ClassificationResult, Incident, SourceLink } from "./types.js";
 
 const DATA_PATH = path.resolve("data/incidents.json");
-
+const status: IncidentStatus = isIncidentStatus(classified.status)
+  ? classified.status
+  : "confirmed-breach";
+  
 const FEEDS = [
   { outlet: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
   { outlet: "The Record", url: "https://therecord.media/feed" },

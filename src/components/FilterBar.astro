@@ -1,0 +1,31 @@
+---
+import { statusMeta } from "../lib/metadata.js";
+---
+
+<div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <h2 class="text-lg font-semibold text-white">
+    Incidents <span id="activeFilterLabel" class="ml-2 text-sm font-normal text-sky-400"></span>
+  </h2>
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      data-status-filter="all"
+      class="status-filter-btn rounded-full border border-sky-500/50 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-200 transition"
+    >
+      All
+    </button>
+    {Object.entries(statusMeta).map(([key, meta]) => (
+      <button
+        data-status-filter={key}
+        class="status-filter-btn rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+      >
+        {meta.label}
+      </button>
+    ))}
+    <button
+      id="clearFilterBtn"
+      class="hidden rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+    >
+      Clear Filter
+    </button>
+  </div>
+</div>

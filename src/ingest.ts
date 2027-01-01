@@ -74,6 +74,12 @@ async function classifyItem(
               "Classify this cybersecurity news item.",
               "Set isIncident=false for opinion pieces, buying guides, generic tips, earnings reports, or unexploited advisory roundups.",
               "If it describes the same breach/attack as an entry in RECENT_INCIDENTS, return its id in duplicateOfId.",
+              `Classify "status" strictly as one of:
+                - "confirmed-breach": verified intrusion, data exposure, or confirmed compromise
+                - "suspected-compromise": unauthorized access reported, but impact/data access is unconfirmed or under investigation (e.g., vendor says "no evidence of misuse yet")
+                - "attempted-attack": blocked intrusion, failed campaign, or disclosed probe with no confirmed foothold
+                - "vuln-in-the-wild": active exploitation or zero-day advisory not tied to a confirmed victim breach
+                Do NOT label "potential access", "suspected exposure", or "no evidence of misuse" as "confirmed-breach".`,
               `RECENT_INCIDENTS: ${JSON.stringify(recentIncidents)}`,
               `ARTICLE: ${JSON.stringify(item)}`,
             ].join("\n\n"),

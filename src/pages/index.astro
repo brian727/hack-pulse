@@ -63,6 +63,32 @@ const attackExplainers: Record<string, string> = {
 
 const getAttackExplainer = (type: string) =>
   attackExplainers[type] ?? "A reported cybersecurity incident classified from the source feed.";
+
+const statusMeta: Record<string, { label: string; badgeClass: string; explainer: string }> = {
+  "confirmed-breach": {
+    label: "Confirmed",
+    badgeClass: "border-rose-500/30 bg-rose-500/15 text-rose-300",
+    explainer: "Verified intrusion, data exposure, or confirmed compromise.",
+  },
+  "suspected-compromise": {
+    label: "Unconfirmed",
+    badgeClass: "border-amber-500/30 bg-amber-500/15 text-amber-300",
+    explainer: "Unauthorized access reported, but impact or data access is still unconfirmed.",
+  },
+  "attempted-attack": {
+    label: "Attempted",
+    badgeClass: "border-sky-500/30 bg-sky-500/15 text-sky-300",
+    explainer: "Blocked intrusion, failed campaign, or disclosed probe with no confirmed foothold.",
+  },
+  "vuln-in-the-wild": {
+    label: "Active Vuln",
+    badgeClass: "border-violet-500/30 bg-violet-500/15 text-violet-300",
+    explainer: "Active exploitation or zero-day advisory without a confirmed victim breach.",
+  },
+};
+
+const getStatusInfo = (status?: string) =>
+  statusMeta[status ?? "confirmed-breach"] ?? statusMeta["confirmed-breach"];
 ---
 
 <!doctype html>
@@ -70,7 +96,12 @@ const getAttackExplainer = (type: string) =>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Who's been hacked today?</title>
+    <link rel="icon" type="image/svg+xml" href="/hack-pulse/favicon.svg" />
+    <meta property="og:title" content="Who's been hacked today? — Hack Pulse" />
+    <meta property="og:description" content="Automated cybersecurity incident feed. " />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://brian727.github.io/hack-pulse/og-chaos.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="min-h-screen antialiased">
     <main class="mx-auto max-w-6xl px-4 py-10">
@@ -136,8 +167,7 @@ const getAttackExplainer = (type: string) =>
           <div class="h-64">
             <canvas id="attackChart"></canvas>
           </div>
-        </div>
-        <details class="mt-4 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
+           <details class="mt-4 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
             <summary class="cursor-pointer font-medium text-slate-300 transition hover:text-white">
               What do these mean?
             </summary>
@@ -150,19 +180,37 @@ const getAttackExplainer = (type: string) =>
               ))}
             </dl>
           </details>
+        </div>
+       
       </section>
 
       <!-- Filter Bar -->
-      <div class="mb-4 flex items-center justify-between">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 class="text-lg font-semibold text-white">
           Incidents <span id="activeFilterLabel" class="ml-2 text-sm font-normal text-sky-400"></span>
         </h2>
-        <button
-          id="clearFilterBtn"
-          class="hidden rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
-        >
-          Clear Filter
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            data-status-filter="all"
+            class="status-filter-btn rounded-full border border-sky-500/50 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-200 transition"
+          >
+            All
+          </button>
+          {Object.entries(statusMeta).map(([key, meta]) => (
+            <button
+              data-status-filter={key}
+              class="status-filter-btn rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+            >
+              {meta.label}
+            </button>
+          ))}
+          <button
+            id="clearFilterBtn"
+            class="hidden rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+          >
+            Clear Filter
+          </button>
+        </div>
       </div>
 
       <!-- Feed -->
@@ -170,15 +218,26 @@ const getAttackExplainer = (type: string) =>
         {incidents.map((inc) => (
           <article
             data-industry={inc.industry}
+            data-status={inc.status ?? "confirmed-breach"}
             class="incident-card rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-slate-700"
           >
             <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-lg font-semibold text-white">{inc.victim}</h3>
               <div class="flex flex-wrap gap-2 text-xs">
-                <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300 border border-sky-500/30">
+                <span
+                  title={getStatusInfo(inc.status).explainer}
+                  class={`cursor-help rounded-full border px-2.5 py-0.5 font-medium ${getStatusInfo(inc.status).badgeClass}`}
+                >
+                  {getStatusInfo(inc.status).label}
+                </span>
+                <span 
+                  class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-medium text-sky-300 border border-sky-500/30">
                   {inc.industry}
                 </span>
-                <span title={getAttackExplainer(inc.attackType)}class="cursor-help rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30">
+                <span 
+                  title={getAttackExplainer(inc.attackType)}
+                  class="cursor-help rounded-full bg-rose-500/15 px-2.5 py-0.5 font-medium text-rose-300 border border-rose-500/30"
+                >
                   {inc.attackType}
                 </span>
               </div>
@@ -224,23 +283,57 @@ const getAttackExplainer = (type: string) =>
       const clearBtn = document.getElementById("clearFilterBtn")!;
       const filterLabel = document.getElementById("activeFilterLabel")!;
 
-      function applyFilter(industry: string | null) {
+      let activeIndustry: string | null = null;
+      let activeStatus: string = "all";
+      const statusButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>(".status-filter-btn")
+      );
+
+      function applyFilter() {
         let shown = 0;
         for (const card of cards) {
-          const match = !industry || card.dataset.industry === industry;
-          card.style.display = match ? "" : "none";
-          if (match) shown++;
+          const matchIndustry = !activeIndustry || card.dataset.industry === activeIndustry;
+          const matchStatus = activeStatus === "all" || card.dataset.status === activeStatus;
+          const show = matchIndustry && matchStatus;
+          card.style.display = show ? "" : "none";
+          if (show) shown++;
         }
-        if (industry) {
-          filterLabel.textContent = `— ${industry} (${shown})`;
+
+        const parts: string[] = [];
+        if (activeIndustry) parts.push(activeIndustry);
+        if (activeStatus !== "all") parts.push(activeStatus.replace(/-/g, " "));
+
+        if (parts.length > 0) {
+          filterLabel.textContent = `— ${parts.join(" · ")} (${shown})`;
           clearBtn.classList.remove("hidden");
         } else {
           filterLabel.textContent = "";
           clearBtn.classList.add("hidden");
         }
+
+        for (const btn of statusButtons) {
+          const isActive = btn.dataset.statusFilter === activeStatus;
+          btn.classList.toggle("border-sky-500/50", isActive);
+          btn.classList.toggle("bg-sky-500/15", isActive);
+          btn.classList.toggle("text-sky-200", isActive);
+          btn.classList.toggle("border-slate-800", !isActive);
+          btn.classList.toggle("bg-slate-900/80", !isActive);
+          btn.classList.toggle("text-slate-300", !isActive);
+        }
       }
 
-      clearBtn.addEventListener("click", () => applyFilter(null));
+      for (const btn of statusButtons) {
+        btn.addEventListener("click", () => {
+          activeStatus = btn.dataset.statusFilter ?? "all";
+          applyFilter();
+        });
+      }
+
+      clearBtn.addEventListener("click", () => {
+        activeIndustry = null;
+        activeStatus = "all";
+        applyFilter();
+      });
 
       const industryCtx = document.getElementById("industryChart") as HTMLCanvasElement;
       new Chart(industryCtx, {
@@ -265,8 +358,8 @@ const getAttackExplainer = (type: string) =>
           onClick: (_evt: unknown, elements: { index: number }[]) => {
             const first = elements[0];
             if (first) {
-              const clickedIndustry = sortedIndustries[first.index][0];
-              applyFilter(clickedIndustry);
+              activeIndustry = sortedIndustries[first.index][0];
+              applyFilter();
             }
           },
           plugins: {

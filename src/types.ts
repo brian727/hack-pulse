@@ -17,6 +17,12 @@ export type AttackType =
     | "Intrusion"
     | "Unknown";
 
+export type IncidentStatus =
+    | "confirmed-breach"
+    | "suspected-compromise"
+    | "attempted-attack"
+    | "vuln-in-the-wild"
+
 export interface SourceLink {
     outlet: string;
     title: string;
@@ -34,6 +40,7 @@ export interface Incident {
     firstSeen: string;
     lastUpdated: string;
     sources: SourceLink[];
+    status: IncidentStatus;
 }
 
 export interface ClassificationResult {

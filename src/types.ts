@@ -10,11 +10,18 @@ export type Industry =
     | "Other";
 
 export type AttackType =
-    | 'Ransomware'
+    | "Ransomware"
     | "Data Breach"
-    | "Zero-Day"
+    | "Phishing"
     | "Supply Chain"
+    | "DDoS"
+    | "Zero-Day"
+    | "Vulnerability"
+    | "Malware"
+    | "Credential Stuffing"
     | "Intrusion"
+    | "Insider Threat"
+    | "Other"
     | "Unknown";
 
 export type IncidentStatus =

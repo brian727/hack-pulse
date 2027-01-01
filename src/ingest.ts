@@ -20,6 +20,13 @@ const VALID_STATUSES: ReadonlySet<IncidentStatus> = new Set([
   "vuln-in-the-wild",
 ]);
 
+const STATUS_RANK: Record<IncidentStatus, number> = {
+  "attempted-attack": 1,
+  "vuln-in-the-wild": 2,
+  "suspected-compromise": 3,
+  "confirmed-breach": 4,
+};
+
 function isIncidentStatus(value: unknown): value is IncidentStatus {
   return typeof value === "string" && VALID_STATUSES.has(value as IncidentStatus);
 }
@@ -147,9 +154,16 @@ async function classifyItem(
             enum: [
               "Ransomware",
               "Data Breach",
-              "Zero-Day",
+              "Phishing",
               "Supply Chain",
+              "DDoS",
+              "Zero-Day",
+              "Vulnerability",
+              "Malware",
+              "Credential Stuffing",
               "Intrusion",
+              "Insider Threat",
+              "Other",
               "Unknown",
             ],
           },
@@ -175,8 +189,41 @@ async function classifyItem(
   return JSON.parse(response.text) as ClassificationResult;
 }
 
+async function reclassifyExisting(incidents: Incident[]) {
+  console.log(`Reclassifying ${incidents.length} existing incidents...`);
+  for (const [idx, inc] of incidents.entries()) {
+    const primary = inc.sources[0];
+    const item = {
+      outlet: primary?.outlet ?? "Unknown",
+      title: primary?.title ?? inc.victim,
+      url: primary?.url ?? "",
+      publishedAt: inc.firstSeen,
+      snippet: inc.summary,
+    };
+
+    const result = await withRetry(() => classifyItem(item, []));
+    inc.attackType = result.attackType;
+    inc.industry = result.industry;
+    inc.status = isIncidentStatus(result.status)
+      ? result.status
+      : "confirmed-breach";
+
+    console.log(
+      `[${idx + 1}/${incidents.length}] ${inc.victim} -> ${inc.status} | ${inc.attackType}`
+    );
+    await sleep(4_500);
+  }
+
+  await fs.writeFile(DATA_PATH, JSON.stringify(incidents, null, 2) + "\n", "utf8");
+  console.log(`Updated ${incidents.length} incidents in ${DATA_PATH}.`);
+}
+
 async function run() {
   const incidents = await loadIncidents();
+  if (process.argv.includes("--reclassify")) {
+    await reclassifyExisting(incidents);
+    return;
+  }
   const knownUrls = collectKnownUrls(incidents);
   const candidates: (SourceLink & { snippet: string })[] = [];
 
@@ -233,6 +280,9 @@ async function run() {
       existing.lastUpdated = new Date().toISOString();
       if (existing.recordsAffected == null && result.recordsAffected != null) {
         existing.recordsAffected = result.recordsAffected;
+      }
+      if (!existing.status || STATUS_RANK[status] > STATUS_RANK[existing.status]) {
+        existing.status = status;
       }
     } else {
       incidents.unshift({

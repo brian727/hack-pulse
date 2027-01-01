@@ -23,7 +23,7 @@
     "victim": "Virginia State Government",
     "summary": "Virginia Governor Abigail Spanberger declared a state of emergency following escalating AI-fueled cyberattacks targeting state agencies.",
     "industry": "Government",
-    "attackType": "Intrusion",
+    "attackType": "Other",
     "recordsAffected": null,
     "firstSeen": "2026-12-31T20:56:54.000Z",
     "lastUpdated": "2026-12-31T22:13:41.592Z",
@@ -34,7 +34,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
         "publishedAt": "2026-12-31T20:56:54.000Z"
       }
-    ]
+    ],
+    "status": "suspected-compromise"
   },
   {
     "id": "ba976afb",
@@ -52,7 +53,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
         "publishedAt": "2026-12-31T16:14:11.000Z"
       }
-    ]
+    ],
+    "status": "attempted-attack"
   },
   {
     "id": "fc82316a",
@@ -70,7 +72,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
         "publishedAt": "2026-12-31T15:49:47.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "1e5c2897",
@@ -88,7 +91,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
         "publishedAt": "2026-12-31T14:45:30.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "72133d5a",
@@ -106,14 +110,15 @@
         "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
         "publishedAt": "2026-12-31T14:37:00.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "fbddf109",
     "victim": "French Government",
     "summary": "The French government took critical state websites offline, including the tax website and driver's license applications, following an unprecedented wave of cyberattacks disrupting public services.",
     "industry": "Government",
-    "attackType": "Intrusion",
+    "attackType": "DDoS",
     "recordsAffected": null,
     "firstSeen": "2026-12-31T14:15:00.000Z",
     "lastUpdated": "2026-12-31T15:42:35.679Z",
@@ -124,7 +129,8 @@
         "url": "https://therecord.media/france-cyberattacks-website-offline",
         "publishedAt": "2026-12-31T14:15:00.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "78f622ae",
@@ -142,14 +148,15 @@
         "url": "https://therecord.media/spain-football-rfef-cyberattack",
         "publishedAt": "2026-12-31T13:15:00.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "31b0d70a",
     "victim": "Multiple European banks",
     "summary": "At least 18 banks across six European countries restricted online services due to security breaches and precautionary measures amid concerns over AI-enabled cyberattacks.",
     "industry": "Finance",
-    "attackType": "Intrusion",
+    "attackType": "Other",
     "recordsAffected": null,
     "firstSeen": "2026-12-31T11:00:00.000Z",
     "lastUpdated": "2026-12-31T17:53:58.503Z",
@@ -160,14 +167,15 @@
         "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
         "publishedAt": "2026-12-31T11:00:00.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "3ca3f03d",
     "victim": "Princess Cruises",
     "summary": "Princess Cruises customers are targeted in a phishing campaign utilizing real reservation and booking data to trick them into revealing credit card information.",
     "industry": "Other",
-    "attackType": "Data Breach",
+    "attackType": "Phishing",
     "recordsAffected": null,
     "firstSeen": "2026-12-30T16:31:42.000Z",
     "lastUpdated": "2026-12-31T15:41:55.667Z",
@@ -178,14 +186,15 @@
         "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
         "publishedAt": "2026-12-30T16:31:42.000Z"
       }
-    ]
+    ],
+    "status": "suspected-compromise"
   },
   {
     "id": "d0e9fee3",
     "victim": "Unknown",
     "summary": "Attackers using SynkLoader malware in fake IT support campaigns exfiltrated over 43GB of data from an organization in approximately 80 minutes.",
-    "industry": "Technology",
-    "attackType": "Data Breach",
+    "industry": "Other",
+    "attackType": "Malware",
     "recordsAffected": null,
     "firstSeen": "2026-12-30T15:26:18.000Z",
     "lastUpdated": "2026-12-31T15:41:57.447Z",
@@ -196,14 +205,15 @@
         "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
         "publishedAt": "2026-12-30T15:26:18.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "689a7c6e",
     "victim": "Apache Software Foundation",
     "summary": "The Apache Software Foundation disclosed a security breach where attackers gained access to internal systems and backups, prompting credential resets.",
     "industry": "Technology",
-    "attackType": "Data Breach",
+    "attackType": "Intrusion",
     "recordsAffected": null,
     "firstSeen": "2026-12-30T13:58:29.000Z",
     "lastUpdated": "2026-12-31T15:42:01.556Z",
@@ -214,7 +224,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
         "publishedAt": "2026-12-30T13:58:29.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "05122614",
@@ -232,7 +243,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
         "publishedAt": "2026-12-30T09:16:32.000Z"
       }
-    ]
+    ],
+    "status": "suspected-compromise"
   },
   {
     "id": "807401a5",
@@ -250,7 +262,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
         "publishedAt": "2026-12-29T20:36:45.000Z"
       }
-    ]
+    ],
+    "status": "vuln-in-the-wild"
   },
   {
     "id": "9d42369b",
@@ -268,14 +281,15 @@
         "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
         "publishedAt": "2026-12-29T19:17:32.000Z"
       }
-    ]
+    ],
+    "status": "vuln-in-the-wild"
   },
   {
     "id": "13b32e7c",
     "victim": "Wyoming State Government",
     "summary": "The State of Wyoming declared a state of emergency following a series of cyberattacks that impacted government systems.",
     "industry": "Government",
-    "attackType": "Intrusion",
+    "attackType": "Other",
     "recordsAffected": null,
     "firstSeen": "2026-12-29T16:32:43.000Z",
     "lastUpdated": "2026-12-31T15:42:22.900Z",
@@ -286,7 +300,8 @@
         "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
         "publishedAt": "2026-12-29T16:32:43.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "030ea7aa",
@@ -304,14 +319,15 @@
         "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
         "publishedAt": "2026-12-29T15:00:16.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   },
   {
     "id": "b6cf4af5",
     "victim": "Carnegie Mellon University and Duke University",
     "summary": "Carnegie Mellon and Duke University experienced AI-assisted cyberattacks that prompted major cybersecurity overhauls.",
     "industry": "Education",
-    "attackType": "Intrusion",
+    "attackType": "Other",
     "recordsAffected": null,
     "firstSeen": "2026-12-23T20:00:16.000Z",
     "lastUpdated": "2026-12-31T15:53:48.051Z",
@@ -322,6 +338,7 @@
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
         "publishedAt": "2026-12-23T20:00:16.000Z"
       }
-    ]
+    ],
+    "status": "confirmed-breach"
   }
 ]

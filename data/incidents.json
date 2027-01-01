@@ -1,5 +1,41 @@
 [
   {
+    "id": "f10fa2eb",
+    "victim": "Virginia State Government",
+    "summary": "Virginia Governor Abigail Spanberger declared a state of emergency following escalating AI-fueled cyberattacks targeting state agencies.",
+    "industry": "Government",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T20:56:54.000Z",
+    "lastUpdated": "2026-12-31T22:13:41.592Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "publishedAt": "2026-12-31T20:56:54.000Z"
+      }
+    ]
+  },
+  {
+    "id": "ba976afb",
+    "victim": "Anthropic",
+    "summary": "Anthropic confirmed it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models.",
+    "industry": "Technology",
+    "attackType": "Intrusion",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T16:14:11.000Z",
+    "lastUpdated": "2026-12-31T22:13:43.510Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+        "publishedAt": "2026-12-31T16:14:11.000Z"
+      }
+    ]
+  },
+  {
     "id": "fc82316a",
     "victim": "Vail Resorts",
     "summary": "Vail Resorts suffered a data breach where the Inception extortion gang published stolen personal information and email addresses belonging to 8.9 million guests.",

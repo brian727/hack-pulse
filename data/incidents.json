@@ -228,6 +228,31 @@
     "status": "confirmed-breach"
   },
   {
+    "id": "29082038",
+    "victim": "Linux Systems",
+    "summary": "A 26-year-old local privilege escalation vulnerability in the GNU C Library (glibc) allows unprivileged local attackers to gain root access on default installations of major Linux distributions.",
+    "industry": "Technology",
+    "attackType": "Vulnerability",
+    "status": "vuln-in-the-wild",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-30T12:51:52.000Z",
+    "lastUpdated": "2027-01-02T08:56:50.817Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+        "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+        "publishedAt": "2026-12-30T12:51:52.000Z"
+      },
+      {
+        "outlet": "BleepingComputer",
+        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+        "publishedAt": "2026-12-30T08:14:11.000Z"
+      }
+    ]
+  },
+  {
     "id": "05122614",
     "victim": "Coinbase",
     "summary": "Coinbase experienced a cyberattack on Christmas Day involving crypto theft, though the company stated that customer funds were not affected.",
@@ -340,5 +365,24 @@
       }
     ],
     "status": "confirmed-breach"
+  },
+  {
+    "id": "2c97bcb2",
+    "victim": "WordPress sites",
+    "summary": "A large-scale campaign dubbed SyncPress combines credential-stealing malware, ClickFix attacks, and payment skimming targeting WordPress administrators, visitors, and e-commerce shoppers.",
+    "industry": "Technology",
+    "attackType": "Malware",
+    "status": "vuln-in-the-wild",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-23T17:05:31.000Z",
+    "lastUpdated": "2027-01-02T08:58:02.629Z",
+    "sources": [
+      {
+        "outlet": "Dark Reading",
+        "title": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+        "url": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza",
+        "publishedAt": "2026-12-23T17:05:31.000Z"
+      }
+    ]
   }
 ]

@@ -10,31 +10,33 @@ interface Props {
 const { incidentCount, industryCount, lastUpdated } = Astro.props;
 ---
 
-<header class="mb-8 flex flex-col gap-2 border-b border-slate-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
+<header class="mb-8 flex flex-col gap-4 border-b border-stone-300/90 pb-6 shadow-[0_1px_0_rgba(255,255,255,0.8)] sm:flex-row sm:items-end sm:justify-between">
   <div>
-    <h1 class="text-3xl font-bold tracking-tight text-white">Who's been hacked Today?</h1>
-    <p class="mt-1 text-sm text-slate-400">
+    <h1 class="text-3xl font-bold tracking-tight text-stone-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
+      Who's been hacked Today?
+    </h1>
+    <p class="mt-1 text-sm text-stone-600">
       RSS feed on the latest data hacks.
     </p>
   </div>
-  <div class="flex gap-6 text-sm">
+  <div class="skeuo-well flex gap-6 rounded-xl px-4 py-2.5 text-sm">
     <div>
-      <span class="block text-slate-400">Incidents</span>
-      <span class="text-xl font-semibold text-emerald-400">{incidentCount}</span>
+      <span class="block text-xs font-medium uppercase tracking-wide text-stone-500">Incidents</span>
+      <span class="text-xl font-bold text-emerald-700">{incidentCount}</span>
     </div>
-    <div>
-      <span class="block text-slate-400">Industries</span>
-      <span class="text-xl font-semibold text-sky-400">{industryCount}</span>
+    <div class="border-l border-stone-300/80 pl-6">
+      <span class="block text-xs font-medium uppercase tracking-wide text-stone-500">Industries</span>
+      <span class="text-xl font-bold text-sky-700">{industryCount}</span>
     </div>
-    <div>
-      <span class="block text-slate-400">Last Updated</span>
-      <span class="text-xl font-semibold text-slate-200">{lastUpdated}</span>
+    <div class="border-l border-stone-300/80 pl-6">
+      <span class="block text-xs font-medium uppercase tracking-wide text-stone-500">Last Updated</span>
+      <span class="text-xl font-bold text-stone-800">{lastUpdated}</span>
     </div>
   </div>
 </header>
 
 <section class="mb-8 flex flex-wrap items-center gap-2 text-xs">
-  <span class="mr-1 font-medium uppercase tracking-wider text-slate-500">
+  <span class="mr-1 font-semibold uppercase tracking-wider text-stone-500">
     Monitored Sources
   </span>
   {feedSources.map((source) => (
@@ -42,11 +44,11 @@ const { incidentCount, industryCount, lastUpdated } = Astro.props;
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 font-medium text-slate-300 transition hover:border-sky-500/40 hover:bg-slate-800 hover:text-white"
+      class="skeuo-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-stone-700 transition hover:text-stone-950"
     >
-      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
       {source.name}
-      <span class="text-slate-500" aria-hidden="true">↗</span>
+      <span class="text-stone-400" aria-hidden="true">↗</span>
     </a>
   ))}
 </section>

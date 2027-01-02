@@ -7,6 +7,10 @@ function parseSeries(canvas: HTMLCanvasElement): CountEntry[] {
 }
 
 export function initDashboard() {
+  Chart.defaults.devicePixelRatio = Math.max(window.devicePixelRatio || 1, 2);
+  Chart.defaults.font.family =
+    'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
   const cards = Array.from(
     document.querySelectorAll<HTMLElement>(".incident-card")
   );
@@ -45,12 +49,9 @@ export function initDashboard() {
 
     for (const btn of statusButtons) {
       const isActive = btn.dataset.statusFilter === activeStatus;
-      btn.classList.toggle("border-sky-500/50", isActive);
-      btn.classList.toggle("bg-sky-500/15", isActive);
-      btn.classList.toggle("text-sky-200", isActive);
-      btn.classList.toggle("border-slate-800", !isActive);
-      btn.classList.toggle("bg-slate-900/80", !isActive);
-      btn.classList.toggle("text-slate-300", !isActive);
+      btn.classList.toggle("skeuo-pill-active", isActive);
+      btn.classList.toggle("skeuo-btn", !isActive);
+      btn.classList.toggle("text-stone-700", !isActive);
     }
   }
 
@@ -80,8 +81,8 @@ export function initDashboard() {
         {
           label: "Incidents",
           data: sortedIndustries.map(([, count]) => count),
-          backgroundColor: "rgba(56, 189, 248, 0.7)",
-          borderColor: "rgb(56, 189, 248)",
+          backgroundColor: "rgba(2, 132, 199, 0.78)",
+          borderColor: "rgb(3, 105, 161)",
           borderWidth: 1,
           borderRadius: 6,
         },
@@ -107,11 +108,11 @@ export function initDashboard() {
       scales: {
         x: {
           beginAtZero: true,
-          ticks: { color: "#94a3b8", stepSize: 1 },
-          grid: { color: "rgba(148, 163, 184, 0.1)" },
+          ticks: { color: "#57534e", stepSize: 1 },
+          grid: { color: "rgba(28, 25, 23, 0.08)" },
         },
         y: {
-          ticks: { color: "#e2e8f0" },
+          ticks: { color: "#292524" },
           grid: { display: false },
         },
       },
@@ -140,7 +141,7 @@ export function initDashboard() {
             "#a3e635",
             "#64748b",
           ],
-          borderColor: "#0f172a",
+          borderColor: "#e9e6de",
           borderWidth: 2,
         },
       ],
@@ -151,7 +152,7 @@ export function initDashboard() {
       plugins: {
         legend: {
           position: "bottom",
-          labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } },
+          labels: { color: "#44403c", boxWidth: 12, font: { size: 11 } },
         },
       },
     },

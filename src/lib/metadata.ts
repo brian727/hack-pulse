@@ -49,8 +49,8 @@ export interface StatusInfo {
 
 const defaultStatus: StatusInfo = {
   label: "Confirmed",
-  badgeClass: "border-rose-500/30 bg-rose-500/15 text-rose-300",
-  dotClass: "bg-rose-400",
+  badgeClass: "border-rose-300 bg-rose-50 text-rose-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]",
+  dotClass: "bg-rose-500",
   explainer: "Verified intrusion, data exposure, or confirmed compromise.",
 };
 
@@ -58,22 +58,22 @@ export const statusMeta: Record<string, StatusInfo> = {
   "confirmed-breach": defaultStatus,
   "suspected-compromise": {
     label: "Unconfirmed",
-    badgeClass: "border-amber-500/30 bg-amber-500/15 text-amber-300",
-    dotClass: "bg-amber-400",
+    badgeClass: "border-amber-300 bg-amber-50 text-amber-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]",
+    dotClass: "bg-amber-500",
     explainer:
       "Unauthorized access reported, but impact or data access is still unconfirmed.",
   },
   "attempted-attack": {
     label: "Attempted",
-    badgeClass: "border-sky-500/30 bg-sky-500/15 text-sky-300",
-    dotClass: "bg-sky-400",
+    badgeClass: "border-sky-300 bg-sky-50 text-sky-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]",
+    dotClass: "bg-sky-500",
     explainer:
       "Blocked intrusion, failed campaign, or disclosed probe with no confirmed foothold.",
   },
   "vuln-in-the-wild": {
     label: "Active Vuln",
-    badgeClass: "border-violet-500/30 bg-violet-500/15 text-violet-300",
-    dotClass: "bg-violet-400",
+    badgeClass: "border-violet-300 bg-violet-50 text-violet-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]",
+    dotClass: "bg-violet-500",
     explainer:
       "Active exploitation or zero-day advisory without a confirmed victim breach.",
   },

@@ -1,5 +1,24 @@
 [
   {
+    "id": "1fa69aeb",
+    "victim": "Roblox players",
+    "summary": "Roblox warns that attackers are exploiting remote code execution vulnerabilities in malicious games to hack players' Windows PCs, potentially stealing credentials and installing malware.",
+    "industry": "Technology",
+    "attackType": "Vulnerability",
+    "status": "vuln-in-the-wild",
+    "recordsAffected": null,
+    "firstSeen": "2027-01-02T16:04:44.000Z",
+    "lastUpdated": "2027-01-02T16:43:54.293Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "Roblox warns of malicious games that can hack players' Windows PCs",
+        "url": "https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/",
+        "publishedAt": "2027-01-02T16:04:44.000Z"
+      }
+    ]
+  },
+  {
     "id": "65a7fd61",
     "victim": "Unknown",
     "summary": "A new iOS exploit kit named d0wnp0ur is being used on compromised websites to target vulnerable iPhones, steal session cookies, and hijack online accounts.",
@@ -45,13 +64,19 @@
     "attackType": "Intrusion",
     "recordsAffected": null,
     "firstSeen": "2026-12-31T16:14:11.000Z",
-    "lastUpdated": "2026-12-31T22:13:43.510Z",
+    "lastUpdated": "2027-01-02T16:46:34.420Z",
     "sources": [
       {
         "outlet": "BleepingComputer",
         "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
         "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
         "publishedAt": "2026-12-31T16:14:11.000Z"
+      },
+      {
+        "outlet": "SecurityWeek",
+        "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+        "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+        "publishedAt": "2026-12-31T10:47:21.000Z"
       }
     ],
     "status": "attempted-attack"
@@ -169,6 +194,25 @@
       }
     ],
     "status": "confirmed-breach"
+  },
+  {
+    "id": "3dcaf32a",
+    "victim": "Linux and macOS systems",
+    "summary": "A vulnerability in the Vim text editor allows attackers to execute arbitrary commands when a user opens a crafted text file on Linux and macOS systems.",
+    "industry": "Technology",
+    "attackType": "Vulnerability",
+    "status": "vuln-in-the-wild",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T08:15:23.000Z",
+    "lastUpdated": "2027-01-02T16:44:10.532Z",
+    "sources": [
+      {
+        "outlet": "BleepingComputer",
+        "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+        "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+        "publishedAt": "2026-12-31T08:15:23.000Z"
+      }
+    ]
   },
   {
     "id": "3ca3f03d",

@@ -108,13 +108,19 @@
     "attackType": "Data Breach",
     "recordsAffected": null,
     "firstSeen": "2026-12-31T14:45:30.000Z",
-    "lastUpdated": "2026-12-31T15:41:49.741Z",
+    "lastUpdated": "2027-01-02T16:53:29.977Z",
     "sources": [
       {
         "outlet": "BleepingComputer",
         "title": "Zoho confirms data breach after hackers compromise employee accounts",
         "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
         "publishedAt": "2026-12-31T14:45:30.000Z"
+      },
+      {
+        "outlet": "SecurityWeek",
+        "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+        "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+        "publishedAt": "2026-12-31T10:11:07.000Z"
       }
     ],
     "status": "confirmed-breach"
@@ -194,6 +200,25 @@
       }
     ],
     "status": "confirmed-breach"
+  },
+  {
+    "id": "60a73581",
+    "victim": "VMware vCenter users",
+    "summary": "A high-severity authenticated command injection vulnerability in VMware vCenter (CVE-2026-149566) has been flagged as actively exploited in the wild.",
+    "industry": "Technology",
+    "attackType": "Vulnerability",
+    "status": "vuln-in-the-wild",
+    "recordsAffected": null,
+    "firstSeen": "2026-12-31T10:30:44.000Z",
+    "lastUpdated": "2027-01-02T16:53:18.792Z",
+    "sources": [
+      {
+        "outlet": "SecurityWeek",
+        "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+        "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+        "publishedAt": "2026-12-31T10:30:44.000Z"
+      }
+    ]
   },
   {
     "id": "3dcaf32a",
